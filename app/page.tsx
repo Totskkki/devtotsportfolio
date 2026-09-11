@@ -35,7 +35,7 @@ export default function Home() {
       />
 
       {/* Hero content */}
-      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-12 w-full max-w-6xl mx-auto px-6 pt-24 pb-16">
+      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-12 w-full max-w-5xl mx-auto px-6 pt-24 pb-16">
         {/* Left: Text */}
         <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left">
           {/* Badge */}

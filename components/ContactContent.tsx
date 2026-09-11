@@ -56,7 +56,7 @@ export default function ContactContent() {
         </div>
       </BackgroundBoxes>
 
-      <section className="px-6 md:px-12 pb-24 max-w-4xl mx-auto ">
+      <section className="px-6 md:px-12 pb-24 max-w-5xl mx-auto ">
         {/* Contact method cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
           {contactMethods.map((method) => {

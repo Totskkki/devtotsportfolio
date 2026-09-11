@@ -40,7 +40,7 @@ export default function Footer() {
       </div>
 
       {/* ── Foreground content — sits on top ── */}
-      <div className="relative z-10 max-w-6xl mx-auto px-8 pt-16 pb-16">
+      <div className="relative z-10 max-w-5xl mx-auto px-8 pt-16 pb-16">
         <div className="flex flex-col md:flex-row items-start justify-between gap-12">
 
           {/* Left — brand + tagline + socials */}
@@ -116,7 +116,7 @@ export default function Footer() {
 
       {/* ── Bottom bar ── */}
       <div className="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
-      <div className="relative z-10 max-w-6xl mx-auto px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="relative z-10 max-w-5xl mx-auto px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p className="text-xs text-zinc-600">
           © {year} Joven Rey Flores. All rights reserved.
         </p>

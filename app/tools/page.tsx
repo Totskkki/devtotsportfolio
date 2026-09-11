@@ -210,7 +210,7 @@ const technicalCategories = [
 export default function ToolsPage() {
   return (
     <section className="min-h-screen bg-[#020817] pt-24 pb-24 px-6 md:px-12">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="section-badge mb-4 inline-flex">
