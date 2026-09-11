@@ -3,7 +3,7 @@ import { LampContainer } from "@/components/ui/lamp";
 import { experiences } from "@/lib/projectData";
 
 export const metadata = {
-  title: "Experience – DevTots",
+  title: "Experience – DevJoven",
   description: "Professional experience of Joven Rey Flores — Full Stack and Mobile Developer.",
 };
 

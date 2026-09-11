@@ -1,3 +1,4 @@
+import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import Link from "next/link";
 
 const socials = [
@@ -26,16 +27,36 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.06] bg-zinc-950/80 backdrop-blur-sm mt-20 mb-16 sm:mb-0">
-      <div className="max-w-5xl mx-auto px-6 py-12">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-8">
-          {/* Brand */}
-          <div className="max-w-xs">
-            <span className="text-2xl font-bold gradient-text">DevTots</span>
-            <p className="mt-2 text-sm text-zinc-500 leading-relaxed">
-              Software & Mobile Developer based in the Philippines. Building products that make a difference.
+    <footer className="relative mt-20 mb-16 sm:mb-0 bg-zinc-950 overflow-hidden">
+
+      {/* Subtle top gradient border */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-700 to-transparent" />
+
+      {/* ── BIG BRAND TEXT — sits behind everything ── */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+        <div className="w-full" style={{ height: 220 }}>
+          <TextHoverEffect text="DEVJOVEN" />
+        </div>
+      </div>
+
+      {/* ── Foreground content — sits on top ── */}
+      <div className="relative z-10 max-w-6xl mx-auto px-8 pt-16 pb-16">
+        <div className="flex flex-col md:flex-row items-start justify-between gap-12">
+
+          {/* Left — brand + tagline + socials */}
+          <div className="max-w-sm">
+            <div className="flex items-center gap-2 mb-4">
+
+
+            </div>
+            {/* <h2 className="text-2xl font-bold text-zinc-100 tracking-tight mb-3">
+              Joven Rey Flores
+            </h2> */}
+            <p className="text-sm text-zinc-500 leading-relaxed mb-6">
+              Software &amp; Mobile Developer based in the Philippines.
+              Crafting digital experiences that make a difference.
             </p>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="flex items-center gap-2">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -43,7 +64,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="p-2 rounded-lg bg-zinc-800/60 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-100 transition-all"
+                  className="group flex items-center justify-center w-9 h-9 rounded-xl border border-zinc-800 bg-zinc-900/80 text-zinc-500 hover:border-indigo-500/60 hover:text-indigo-400 hover:bg-indigo-500/10 transition-all duration-300"
                 >
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden>
                     <path d={s.path} />
@@ -53,29 +74,55 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Nav */}
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">Navigation</p>
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Right — nav */}
+          <div className="grid grid-cols-2 gap-x-16 gap-y-1 pt-1">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600 mb-4">
+                Pages
+              </p>
+              <ul className="space-y-2.5">
+                {navLinks.slice(0, 3).map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-zinc-500 hover:text-zinc-100 transition-colors duration-200"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600 mb-4">
+                More
+              </p>
+              <ul className="space-y-2.5">
+                {navLinks.slice(3).map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-zinc-500 hover:text-zinc-100 transition-colors duration-200"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-600">
-          <p>© {year} Joven Rey Flores. All rights reserved.</p>
-
-        </div>
+      {/* ── Bottom bar ── */}
+      <div className="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
+      <div className="relative z-10 max-w-6xl mx-auto px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p className="text-xs text-zinc-600">
+          © {year} Joven Rey Flores. All rights reserved.
+        </p>
+        <p className="text-xs text-zinc-700">
+          Built with Next.js &amp; Tailwind CSS
+        </p>
       </div>
     </footer>
   );

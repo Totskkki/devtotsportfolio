@@ -4,7 +4,7 @@ import { projects } from "@/lib/projectData";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Projects – DevTots",
+  title: "Projects – DevJoven",
   description: "Explore the projects built by Joven Rey Flores — web apps, mobile apps, and more.",
 };
 

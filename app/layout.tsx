@@ -21,7 +21,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Joven – Software & Mobile Developer",
+  title: "DevJoven – Software & Mobile Developer",
   description:
     "Portfolio of Joven Rey Flores (Joven) — Software and Mobile Developer based in the Philippines, specializing in React, Next.js, and React Native.",
   keywords: ["Joven", "Joven Rey Flores", "Software Developer", "Mobile Developer", "React", "Next.js", "React Native", "Philippines"],

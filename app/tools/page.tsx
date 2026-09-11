@@ -1,13 +1,17 @@
-"use client";
-
-import React from "react";
 import { CometCard } from "@/components/ui/comet-card";
+import type { Metadata } from "next";
+import React from "react";
 
 interface ShovelTool {
   name: string;
   category: string;
   icon: React.ReactNode;
 }
+
+export const metadata: Metadata = {
+  title: "Tools – DevJoven",
+  description: "Tools that Joven Rey Flores uses — Software and Mobile Developer.",
+};
 
 const shovels: ShovelTool[] = [
   {
