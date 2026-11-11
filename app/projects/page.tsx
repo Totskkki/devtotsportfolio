@@ -17,6 +17,7 @@ export default function ProjectsPage() {
     tags: p.tags,
     status: p.status,
     liveUrl: p.liveUrl,
+    portalUrl: p.portalUrl,
     githubUrl: p.githubUrl,
   }));
 

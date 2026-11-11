@@ -6,6 +6,7 @@ export interface Project {
   image: string;
   tags: string[];
   liveUrl?: string;
+  portalUrl?: string;
   githubUrl?: string;
   status: "active" | "archived" | "in-progress";
   featured?: boolean;
@@ -34,13 +35,14 @@ export interface Tool {
 // ─── Projects ────────────────────────────────────────────────────────────────
 export const projects: Project[] = [
   {
-    id: "familylifecare",
-    title: "Family Life Care",
-    description: "A comprehensive family health management app for tracking medical records, appointments, and wellness goals.",
-    longDescription: "An integrated family care, billing, and protection platform developed for Family Life Care International. Features a web-based Admin & Cashier Portal for policy management and financial transactions, accompanied by a React Native Mobile App for agents/collectors and client self-service.",
-    image: "/images/familylifecare.png",
-    tags: ["Laravel", "React Native", "Livewire", "PostgreSQL", "Tailwind CSS", "AWS", "CI/CD",],
-    liveUrl: "https://familylifeintegrated.com/",
+    id: "lifecaresupreme",
+    title: "Life Care Supreme OPC",
+    description: "A real-time mutual aid policy coverage, premium collections, and field workforce operations platform built for Life Care Supreme OPC across 15 regional branches.",
+    longDescription: "A digital ecosystem and operations platform built for Life Care Supreme OPC, a mutual aid and financial protection organization serving over 10,000+ Filipino families across 15+ regional branches. It combines an official public-facing web portal with an enterprise operations and ledger system powered by PostgreSQL, Redis, and BullMQ worker queues for real-time cashier POS, official receipt (OR) encoding, policy lifecycle tracking, agent/collector expected remittances, and branch performance analytics.",
+    image: "/images/lifecaresupreme-desktop.png",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Tailwind CSS"],
+    liveUrl: "https://lifecaresupreme.com/",
+    portalUrl: "https://portal.lifecaresupreme.com/",
     githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: true,
