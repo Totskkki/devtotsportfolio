@@ -3,7 +3,9 @@ export interface Project {
   title: string;
   description: string;
   longDescription: string;
+  client: string;
   image: string;
+  highlights: { title: string; text: string }[];
   tags: string[];
   liveUrl?: string;
   portalUrl?: string;
@@ -39,7 +41,14 @@ export const projects: Project[] = [
     title: "Life Care Supreme OPC",
     description: "A real-time mutual aid policy coverage, premium collections, and field workforce operations platform built for Life Care Supreme OPC across 15 regional branches.",
     longDescription: "A digital ecosystem and operations platform built for Life Care Supreme OPC, a mutual aid and financial protection organization serving over 10,000+ Filipino families across 15+ regional branches. It combines an official public-facing web portal with an enterprise operations and ledger system powered by PostgreSQL, Redis, and BullMQ worker queues for real-time cashier POS, official receipt (OR) encoding, policy lifecycle tracking, agent/collector expected remittances, and branch performance analytics.",
+    client: "Life Care Supreme OPC",
     image: "/images/lifecaresupreme-desktop.png",
+    highlights: [
+      { title: "Cashier point of sale", text: "Branch payments are encoded against official receipts in real time." },
+      { title: "Policy lifecycle", text: "Each policy is tracked through its full lifecycle, including premium collection." },
+      { title: "Agent remittances", text: "Expected remittances are tracked for agents and collectors." },
+      { title: "Branch analytics", text: "Performance analytics for every regional branch." },
+    ],
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Tailwind CSS"],
     liveUrl: "https://lifecaresupreme.com/",
     portalUrl: "https://portal.lifecaresupreme.com/",
@@ -52,9 +61,15 @@ export const projects: Project[] = [
     title: "Payroll & HR Management System",
     description: "An automated workforce and payroll platform featuring biometric attendance tracking, salary disbursement, overtime, and benefits management.",
     longDescription: "A comprehensive web and mobile payroll solution built for J-Venus Tuna Products Trading. Streamlines employee records, daily attendance tracking, overtime calculation, benefits administration, and monthly salary disbursements with real-time analytics and mobile employee login.",
+    client: "J-Venus Tuna Products Trading",
     image: "/images/45999.png",
+    highlights: [
+      { title: "Biometric attendance", text: "Daily attendance is tracked with biometrics." },
+      { title: "Overtime and benefits", text: "Overtime calculation and benefits administration are built in." },
+      { title: "Salary disbursement", text: "Monthly salaries are processed alongside real-time analytics." },
+      { title: "Mobile access", text: "Employees sign in from their phones." },
+    ],
     tags: ["PHP", "MySQL", "Bootstrap", "REST API", "Mobile App"],
-    liveUrl: "https://github.com/Totskkki",
     githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: true,
@@ -64,9 +79,15 @@ export const projects: Project[] = [
     title: "Bolig Mortuary Program",
     description: "A centralized member records, contribution tracking, and payable management dashboard for Radyo Astig Koronadal.",
     longDescription: "A full-featured management dashboard developed for Radyo Astig Koronadal. Handles over 5,000 active member records, deceased member benefits, contribution collection tracking, coordinator disbursements, and monthly analytics reports.",
+    client: "Radyo Astig Koronadal",
     image: "/images/dashboard.png",
+    highlights: [
+      { title: "Member records", text: "Over 5,000 active member records in one place." },
+      { title: "Contribution tracking", text: "Contribution collections are recorded and tracked." },
+      { title: "Benefits and payables", text: "Covers deceased member benefits and coordinator disbursements." },
+      { title: "Monthly reports", text: "Analytics reports summarize each month." },
+    ],
     tags: ["Laravel", "Livewire", "MySQL", "Tailwind CSS", "Filament"],
-    liveUrl: "https://github.com/Totskkki",
     githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: true,
@@ -77,9 +98,15 @@ export const projects: Project[] = [
     title: "Lutayan LGU Portal",
     description: "A local government digital portal providing citizens with access to services, announcements, and community resources.",
     longDescription: "A civic technology platform for Lutayan municipality, enabling residents to access government services online, view official announcements, submit requests, and access community resources — improving transparency and accessibility.",
+    client: "Municipality of Lutayan",
     image: "/images/lutayan.png",
-    tags: ["Php", "MySQL", "Bootstrap", "Rest API", "Java"],
-    liveUrl: "https://github.com/Totskkki",
+    highlights: [
+      { title: "Online services", text: "Residents access government services online." },
+      { title: "Announcements", text: "Official announcements are published on the portal." },
+      { title: "Requests", text: "Residents submit requests online." },
+      { title: "Community resources", text: "Local resources are gathered in one place." },
+    ],
+    tags: ["PHP", "MySQL", "Bootstrap", "REST API", "Java"],
     githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: false,
@@ -115,13 +142,13 @@ export const experiences: Experience[] = [
     endDate: "Dec 2025",
     description: "Developed a digital government portal to modernize citizen services for the municipality of Lutayan.",
     bullets: [
-      "Built the citizen-facing portal using Php and Bootstrap",
+      "Built the citizen-facing portal using PHP and Bootstrap",
       "Integrated MySQL database with PDO",
       "Implemented Livewire for secure government authentication",
       "Created an admin dashboard for managing citizen requests",
       "Deployed and maintained on cloud infrastructure",
     ],
-    tech: ["Mysql", "Php", "Bootstrap", "Rest api", "java"],
+    tech: ["PHP", "MySQL", "Bootstrap", "REST API", "Java"],
     color: "purple",
   },
   {

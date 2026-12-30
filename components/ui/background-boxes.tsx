@@ -48,13 +48,13 @@ export function BackgroundBoxes({
           }}
         >
           {Array.from({ length: rows * cols }).map((_, idx) => (
-            <BoxCell key={idx} />
+            <BoxCell key={idx} color={colors[(idx * 7) % colors.length]} />
           ))}
         </div>
       </div>
 
       {/* Gradient mask */}
-      <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_40%,#020817_80%)]" />
+      <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_80%)]" />
 
       {/* Content */}
       <div className={cn("relative z-10", className)}>{children}</div>
@@ -62,13 +62,12 @@ export function BackgroundBoxes({
   );
 }
 
-function BoxCell() {
+function BoxCell({ color }: { color: string }) {
   const [hovered, setHovered] = useState(false);
-  const color = colors[Math.floor(Math.random() * colors.length)];
 
   return (
     <div
-      className="border border-white/[0.04] transition-all duration-300 cursor-pointer"
+      className="border border-contrast/[0.04] transition-all duration-300 cursor-pointer"
       style={{
         backgroundColor: hovered ? color + "22" : "transparent",
         boxShadow: hovered ? `0 0 20px 2px ${color}44` : "none",

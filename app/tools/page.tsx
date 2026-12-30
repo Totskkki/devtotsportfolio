@@ -1,4 +1,5 @@
 import { CometCard } from "@/components/ui/comet-card";
+import { Reveal } from "@/components/motion";
 import type { Metadata } from "next";
 import React from "react";
 
@@ -18,7 +19,7 @@ const shovels: ShovelTool[] = [
     name: "Cursor",
     category: "IDE",
     icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={1.5}>
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-contrast" fill="none" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 12L3 7m9 5v10m0-10l9-5" />
       </svg>
@@ -37,7 +38,7 @@ const shovels: ShovelTool[] = [
     name: "Notion",
     category: "Productivity",
     icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 text-white" fill="currentColor">
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-contrast" fill="currentColor">
         <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.98-.7-2.054-.607L3.106 2.34c-.466.046-.56.28-.373.466zm.84 4.01v13.564c0 .7.373 1.027 1.166.98l14.38-.84c.793-.046.98-.56.98-1.166V6.96c0-.653-.233-.933-.886-.886l-14.753.84c-.653.047-.887.327-.887.98zm13.433.84c.047.466 0 .933-.42.98l-.793.14v9.84c-1.026.56-2.007.886-2.94.886-1.54 0-1.96-.467-3.08-1.867l-4.153-6.25v6.577l1.493.327c.42.093.467.42.42.886l-3.36.187c-.046-.466.094-.933.42-.98l.98-.233V10.18l-1.353-.14c-.373-.047-.466-.42-.42-.887l3.313-.186 4.713 6.997V9.76l-1.306-.14c-.42-.047-.467-.42-.42-.887l3.313-.186c-.046.467.094.933.42.98l1.167.14v.047z" />
       </svg>
     ),
@@ -80,7 +81,7 @@ const shovels: ShovelTool[] = [
   //   name: "Medium",
   //   category: "Writing",
   //   icon: (
-  //     <svg viewBox="0 0 24 24" className="w-5 h-5 text-white" fill="currentColor">
+  //     <svg viewBox="0 0 24 24" className="w-5 h-5 text-contrast" fill="currentColor">
   //       <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
   //     </svg>
   //   ),
@@ -209,10 +210,10 @@ const technicalCategories = [
 
 export default function ToolsPage() {
   return (
-    <section className="min-h-screen bg-[#020817] pt-24 pb-24 px-6 md:px-12">
+    <section className="min-h-screen bg-background pt-24 pb-24 px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <Reveal className="text-center max-w-3xl mx-auto mb-14">
           <span className="section-badge mb-4 inline-flex">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse inline-block" />
             Stack & Equipment
@@ -223,7 +224,7 @@ export default function ToolsPage() {
           <p className="mt-3 text-zinc-400 text-base">
             The software, daily drivers, and development tech I use to build scalable production apps.
           </p>
-        </div>
+        </Reveal>
 
         {/* Shovels Section (Balanced 4x4 Grid of Comet Cards) */}
         <div className="mb-20">
@@ -236,20 +237,21 @@ export default function ToolsPage() {
                 Tools I frequently use to make life and engineering easier
               </p>
             </div>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/40 border border-white/8 text-zinc-400">
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-contrast/4 border border-contrast/8 text-zinc-400">
               {shovels.length} Tools
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {shovels.map((tool) => (
-              <CometCard key={tool.name} rotateDepth={15} translateDepth={12}>
-                <div className="relative flex items-center gap-3.5 p-4 rounded-2xl border border-white/8 bg-zinc-950/70 hover:border-white/25 transition-all backdrop-blur-md">
+            {shovels.map((tool, i) => (
+              <Reveal key={tool.name} delay={(i % 4) * 0.06}>
+              <CometCard rotateDepth={15} translateDepth={12}>
+                <div className="relative flex items-center gap-3.5 p-4 rounded-2xl border border-contrast/8 bg-zinc-950/70 hover:border-contrast/25 transition-all backdrop-blur-md">
                   {/* Subtle inner ambient glow */}
-                  <div className="absolute right-6 top-1/2 -translate-y-1/2 w-24 h-8 rounded-full bg-white/4 blur-xl pointer-events-none" />
+                  <div className="absolute right-6 top-1/2 -translate-y-1/2 w-24 h-8 rounded-full bg-contrast/4 blur-xl pointer-events-none" />
 
                   {/* App Icon Container */}
-                  <div className="w-11 h-11 rounded-xl bg-zinc-900/90 border border-white/10 flex items-center justify-center shrink-0 shadow-inner">
+                  <div className="w-11 h-11 rounded-xl bg-zinc-900/90 border border-contrast/10 flex items-center justify-center shrink-0 shadow-inner">
                     {tool.icon}
                   </div>
 
@@ -264,12 +266,13 @@ export default function ToolsPage() {
                   </div>
                 </div>
               </CometCard>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Technical Stack by Domain (Clean, high-contrast categorized cards) */}
-        {/* <div className="pt-10 border-t border-white/[0.06]">
+        {/* <div className="pt-10 border-t border-contrast/[0.06]">
           <div className="mb-8">
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-100">
               Core Engineering Stack
@@ -283,7 +286,7 @@ export default function ToolsPage() {
             {technicalCategories.map((cat) => (
               <div
                 key={cat.title}
-                className="relative flex flex-col justify-between p-6 rounded-2xl border border-white/8 bg-zinc-950/60 backdrop-blur-md hover:border-white/20 transition-all shadow-xl group"
+                className="relative flex flex-col justify-between p-6 rounded-2xl border border-contrast/8 bg-zinc-950/60 backdrop-blur-md hover:border-contrast/20 transition-all shadow-xl group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -297,7 +300,7 @@ export default function ToolsPage() {
                     {cat.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1.5 text-xs font-medium rounded-xl bg-white/[0.03] text-zinc-300 border border-white/[0.06] hover:border-cyan-500/30 hover:text-white transition-all"
+                        className="px-3 py-1.5 text-xs font-medium rounded-xl bg-contrast/[0.03] text-zinc-300 border border-contrast/[0.06] hover:border-cyan-500/30 hover:text-contrast transition-all"
                       >
                         {skill}
                       </span>

@@ -1,7 +1,28 @@
 @import "tailwindcss";
 
+/* Theme is set as data-theme on <html>; the inline script in app/layout.tsx restores a saved choice. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  /* White on dark, near-black on light: for text, hairlines and tints that must flip. */
+  --color-contrast: var(--contrast);
+}
+
 /* ─── Design System ─────────────────────────────────────────────────────── */
 :root {
+  color-scheme: dark;
+  --contrast: #ffffff;
+  --wordmark: rgba(255, 255, 255, 0.09);
+  --grid: #1e293b;
+  --badge: #a5b4fc;
+  --scroll-thumb: #1e293b;
+  --scroll-thumb-hover: #334155;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(15, 23, 42, 0.8);
+  --glass-strong-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: rgba(0, 0, 0, 0.04) 0px 333px 133px 0px, rgba(0, 0, 0, 0.26) 0px 83px 83px 0px, rgba(0, 0, 0, 0.29) 0px 21px 46px 0px;
   --background: #020817;
   --foreground: #f8fafc;
   --card: #0f172a;
@@ -14,6 +35,58 @@
   --muted-foreground: #94a3b8;
   --border: rgba(255, 255, 255, 0.06);
   --radius: 0.75rem;
+}
+
+/* Light theme: the zinc scale is flipped so existing zinc-* classes work in both
+   themes, and the light accent tints are darkened to stay readable. */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5f7ff;
+  --foreground: #0d1326;
+  --card: #ffffff;
+  --card-foreground: #0d1326;
+  --primary-glow: rgba(99, 102, 241, 0.25);
+  --muted: #e6e9f5;
+  --muted-foreground: #4c556e;
+  --border: rgba(13, 19, 38, 0.1);
+  --contrast: #0d1326;
+  --wordmark: rgba(13, 19, 38, 0.16);
+  --grid: #a9b4d6;
+  --badge: #4338ca;
+  --scroll-thumb: #c3cae0;
+  --scroll-thumb-hover: #9aa4c4;
+  --glass: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(13, 19, 38, 0.1);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --glass-strong-border: rgba(13, 19, 38, 0.1);
+  --card-shadow: rgba(49, 46, 129, 0.08) 0px 12px 28px 0px;
+
+  --color-zinc-950: #ffffff;
+  --color-zinc-900: #ffffff;
+  --color-zinc-800: #e4e8f5;
+  --color-zinc-700: #d3d9ec;
+  --color-zinc-600: #69728c;
+  --color-zinc-500: #596280;
+  --color-zinc-400: #4a536c;
+  --color-zinc-300: #353d55;
+  --color-zinc-200: #20273c;
+  --color-zinc-100: #0d1326;
+
+  --color-indigo-300: #4338ca;
+  --color-indigo-400: #4f46e5;
+  --color-purple-400: #9333ea;
+  --color-blue-400: #2563eb;
+  --color-cyan-400: #0e7490;
+  --color-sky-400: #0284c7;
+  --color-teal-400: #0f766e;
+  --color-green-400: #15803d;
+  --color-emerald-400: #047857;
+  --color-amber-500: #b45309;
+
+  /* Used only as faint chip backgrounds */
+  --color-blue-900: #60a5fa;
+  --color-purple-900: #c084fc;
+  --color-green-900: #4ade80;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
@@ -41,14 +114,14 @@ body {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #020817;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--scroll-thumb);
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--scroll-thumb-hover);
 }
 
 /* ─── Keyframes ─────────────────────────────────────────────────────────── */
@@ -114,22 +187,22 @@ body {
 .animate-aurora   { animation: aurora 8s ease infinite; background-size: 400%; }
 .animate-blink    { animation: blink 1s step-end infinite; }
 .animate-spin-slow { animation: spin-slow 8s linear infinite; }
-.animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out both; }
 .animate-ticker   { animation: ticker 20s linear infinite; }
 
 /* ─── Glass morphism ────────────────────────────────────────────────────── */
 .glass {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--glass-border);
 }
 
 .glass-strong {
-  background: rgba(15, 23, 42, 0.8);
+  background: var(--glass-strong);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-strong-border);
 }
 
 /* ─── Text gradients ────────────────────────────────────────────────────── */
@@ -194,5 +267,26 @@ body {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #a5b4fc;
+  color: var(--badge);
+}
+
+/* ─── Theme change: circular reveal, driven from ThemeToggle ────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

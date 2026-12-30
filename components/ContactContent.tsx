@@ -1,6 +1,8 @@
 "use client";
 
 import { BackgroundBoxes } from "@/components/ui/background-boxes";
+import { Reveal } from "@/components/motion";
+import { motion } from "motion/react";
 import React, { useState } from "react";
 
 const contactMethods = [
@@ -29,21 +31,20 @@ const contactMethods = [
 
 export default function ContactContent() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [opened, setOpened] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // There is no mail backend, so hand the message to the visitor's own email app.
+  // To send directly, replace the mailto with a request to a form service.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSending(true);
-    // Simulate send
-    await new Promise((r) => setTimeout(r, 1500));
-    setSending(false);
-    setSent(true);
-    setForm({ name: "", email: "", subject: "", message: "" });
+    const subject = encodeURIComponent(form.subject);
+    const body = encodeURIComponent(`${form.message}\r\n\r\n${form.name}\r\n${form.email}`);
+    window.location.href = `mailto:floresjovenrey26@gmail.com?subject=${subject}&body=${body}`;
+    setOpened(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#020817] pt-16">
+    <div className="min-h-screen bg-background pt-16">
       <BackgroundBoxes containerClassName="min-h-[45vh] flex items-center justify-center">
         <div className="text-center px-6 py-16">
           <span className="section-badge mb-6 inline-flex">Let&apos;s Talk</span>
@@ -58,7 +59,7 @@ export default function ContactContent() {
 
       <section className="px-6 md:px-12 pb-24 max-w-5xl mx-auto ">
         {/* Contact method cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+        <Reveal className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
           {contactMethods.map((method) => {
             const Tag = method.href ? "a" : "div";
             return (
@@ -67,38 +68,43 @@ export default function ContactContent() {
                 href={method.href ?? undefined}
                 target={method.href && !method.href.startsWith("mailto:") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group flex items-center gap-4 p-4 rounded-2xl border border-white/6 bg-zinc-900/50 hover:border-indigo-500/30 hover:bg-zinc-900/80 transition-all cursor-pointer"
+                className="group flex items-center gap-4 p-4 rounded-2xl border border-contrast/6 bg-zinc-900/50 hover:border-indigo-500/30 hover:bg-zinc-900/80 transition-all cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-xl bg-zinc-800/80 flex items-center justify-center group-hover:bg-zinc-700 transition-colors">
                   {method.icon}
                 </div>
                 <div>
                   <p className="text-xs text-zinc-500 font-medium">{method.label}</p>
-                  <p className="text-sm text-zinc-200 font-semibold group-hover:text-white transition-colors">
+                  <p className="text-sm text-zinc-200 font-semibold group-hover:text-contrast transition-colors">
                     {method.value}
                   </p>
                 </div>
               </Tag>
             );
           })}
-        </div>
+        </Reveal>
 
         {/* Contact Form */}
-        <div className="relative z-10 rounded-2xl border border-white/6 bg-zinc-900/40 p-6 md:p-8 backdrop-blur-sm">
+        <Reveal delay={0.1} className="relative z-10 rounded-2xl border border-contrast/6 bg-zinc-900/40 p-6 md:p-8 backdrop-blur-sm">
           <h2 className="text-xl font-bold text-zinc-100 mb-6">Send a Message</h2>
 
-          {sent ? (
-            <div className="text-center py-12">
-              <div className="text-5xl mb-4">✅</div>
-              <h3 className="text-xl font-bold text-zinc-100">Message Sent!</h3>
-              <p className="text-zinc-500 mt-2">Thanks for reaching out. I&apos;ll get back to you soon.</p>
+          {opened ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4 }}
+              className="text-center py-12"
+            >
+              <div className="text-5xl mb-4">✉️</div>
+              <h3 className="text-xl font-bold text-zinc-100">Almost done</h3>
+              <p className="text-zinc-500 mt-2">Press send in your email app to finish. If nothing opened, write to floresjovenrey26@gmail.com.</p>
               <button
-                onClick={() => setSent(false)}
+                onClick={() => setOpened(false)}
                 className="mt-6 px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition-all"
               >
-                Send Another
+                Back to message
               </button>
-            </div>
+            </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -177,26 +183,16 @@ export default function ContactContent() {
 
               <button
                 type="submit"
-                disabled={sending}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 active:scale-95 transition-all shadow-lg shadow-indigo-500/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 active:scale-95 transition-all shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2"
               >
-                {sending ? (
-                  <>
-                    <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
                     Send Message
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
-                  </>
-                )}
               </button>
             </form>
           )}
-        </div>
+        </Reveal>
       </section>
     </div>
   );

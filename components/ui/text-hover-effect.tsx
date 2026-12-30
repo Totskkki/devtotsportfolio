@@ -74,13 +74,14 @@ export const TextHoverEffect = ({ text }: { text: string }) => {
         textAnchor="middle"
         dominantBaseline="middle"
         fill="none"
-        stroke={hovered ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.09)"}
+        stroke="var(--wordmark)"
+        strokeOpacity={hovered ? 0.55 : 1}
         strokeWidth="0.6"
         fontSize="160"
         fontFamily="'Arial Black', 'Helvetica Neue', sans-serif"
         fontWeight="900"
         letterSpacing="4"
-        style={{ transition: "stroke 0.5s ease" }}
+        style={{ transition: "stroke-opacity 0.5s ease" }}
       >
         {text}
       </text>

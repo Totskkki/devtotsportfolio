@@ -124,7 +124,7 @@ function TimelineItem({
                 }
               : {
                   scale: 0.8,
-                  borderColor: "rgba(255,255,255,0.1)",
+                  borderColor: "rgba(128,134,160,0.3)",
                   boxShadow: "0 0 0 0px rgba(99,102,241,0)",
                 }
           }

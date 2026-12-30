@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen w-full overflow-hidden bg-[#020817] antialiased flex-col items-center justify-center">
+    <div className="relative flex min-h-screen w-full overflow-hidden bg-background antialiased flex-col items-center justify-center">
       {/* Background sparkles */}
       <div className="absolute inset-0 z-0">
         <SparklesCore
@@ -29,7 +29,7 @@ export default function Home() {
         className="absolute inset-0 z-0 opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(to right,#1e293b 1px,transparent 1px),linear-gradient(to bottom,#1e293b 1px,transparent 1px)",
+            "linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px)",
           backgroundSize: "60px 60px",
         }}
       />
@@ -89,7 +89,7 @@ export default function Home() {
             <MovingBorder containerClassName="h-12 w-44" duration={3000}>
               <Link
                 href="/projects"
-                className="w-full h-full flex items-center justify-center text-sm font-medium text-zinc-100 hover:text-white transition-colors"
+                className="w-full h-full flex items-center justify-center text-sm font-medium text-zinc-100 hover:text-contrast transition-colors"
               >
                 View Projects ✦
               </Link>
@@ -97,7 +97,7 @@ export default function Home() {
 
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 h-12 px-6 rounded-2xl border border-white/15 bg-white/5 text-sm font-medium text-zinc-300 hover:bg-white/10 hover:text-white transition-all backdrop-blur-sm"
+              className="flex items-center justify-center gap-2 h-12 px-6 rounded-2xl border border-contrast/15 bg-contrast/5 text-sm font-medium text-zinc-300 hover:bg-contrast/10 hover:text-contrast transition-all backdrop-blur-sm"
             >
               Contact Me
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -157,7 +157,7 @@ export default function Home() {
                   width={320}
                   height={320}
                   className="w-full h-full object-cover"
-                  priority
+                  preload
                 />
               </div>
             </div>
@@ -176,7 +176,7 @@ export default function Home() {
       </div>
 
       {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-linear-to-t from-[#020817] to-transparent z-10 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-linear-to-t from-background to-transparent z-10 pointer-events-none" />
     </div>
   );
 }

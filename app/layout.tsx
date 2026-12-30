@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import Topbar from "@/components/Topbar";
+import { MotionProvider } from "@/components/motion";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
@@ -34,20 +35,28 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before first paint so a saved light theme never flashes dark.
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         suppressHydrationWarning
-        className={`${geistSans.className} ${geistMono.className} font-sans bg-[#020817] text-zinc-100 antialiased`}
+        className={`${geistSans.className} ${geistMono.className} font-sans bg-background text-zinc-100 antialiased`}
       >
-        <Topbar />
+        <MotionProvider>
+          <Topbar />
 
-        <main className="min-h-screen">
-          {children}
-        </main>
+          <main className="min-h-screen">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

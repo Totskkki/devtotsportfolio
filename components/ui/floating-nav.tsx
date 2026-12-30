@@ -3,7 +3,9 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface NavItem {
   label: string;
@@ -43,9 +45,9 @@ export function FloatingNav({ navItems, className }: FloatingNavProps) {
         className
       )}
     >
-      <nav className="flex items-center gap-1 px-3 py-2 rounded-full glass-strong shadow-2xl shadow-black/40">
+      <motion.nav layoutRoot className="flex items-center gap-1 px-3 py-2 rounded-full glass-strong shadow-2xl shadow-black/40 light:shadow-indigo-950/10">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
           return (
             <Link
               key={item.href}
@@ -53,16 +55,24 @@ export function FloatingNav({ navItems, className }: FloatingNavProps) {
               className={cn(
                 "relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
                 isActive
-                  ? "bg-zinc-700/80 text-zinc-100 shadow-sm"
-                  : "text-zinc-400 hover:text-zinc-100 hover:bg-white/5"
+                  ? "text-zinc-100"
+                  : "text-zinc-400 hover:text-zinc-100 hover:bg-contrast/5"
               )}
             >
-              <span className="w-4 h-4">{item.icon}</span>
-              <span className="hidden sm:inline">{item.label}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="nav-active"
+                  className="absolute inset-0 rounded-full bg-zinc-700/80 shadow-sm"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span className="relative w-4 h-4">{item.icon}</span>
+              <span className="relative hidden sm:inline">{item.label}</span>
             </Link>
           );
         })}
-      </nav>
+      <ThemeToggle />
+      </motion.nav>
     </div>
   );
 }

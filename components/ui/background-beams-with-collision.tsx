@@ -96,7 +96,7 @@ export const BackgroundBeamsWithCollision = ({
     <div
       ref={parentRef}
       className={cn(
-        "relative flex min-h-[420px] md:min-h-[480px] w-full items-center justify-center overflow-hidden bg-[#020817] z-0",
+        "relative flex min-h-[420px] md:min-h-[480px] w-full items-center justify-center overflow-hidden bg-background z-0",
         className
       )}
     >
@@ -109,7 +109,7 @@ export const BackgroundBeamsWithCollision = ({
         className="absolute inset-0 opacity-[0.15] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px)",
+            "linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
@@ -266,13 +266,14 @@ const CollisionMechanism = ({
 };
 
 const Explosion = ({ ...props }: React.HTMLProps<HTMLDivElement>) => {
-  const spans = Array.from({ length: 16 }, (_, index) => ({
+  const [spans] = useState(() => Array.from({ length: 16 }, (_, index) => ({
     id: index,
     initialX: 0,
     initialY: 0,
     directionX: Math.floor(Math.random() * 80 - 40),
     directionY: Math.floor(Math.random() * -45 - 5),
-  }));
+    duration: Math.random() * 1.2 + 0.4,
+  })));
 
   return (
     <div {...props} className={cn("absolute z-50 h-2 w-2 pointer-events-none", props.className)}>
@@ -293,7 +294,7 @@ const Explosion = ({ ...props }: React.HTMLProps<HTMLDivElement>) => {
             opacity: 0,
             scale: 0.2,
           }}
-          transition={{ duration: Math.random() * 1.2 + 0.4, ease: "easeOut" }}
+          transition={{ duration: span.duration, ease: "easeOut" }}
           className="absolute h-1.5 w-1.5 rounded-full bg-gradient-to-b from-cyan-300 via-indigo-400 to-purple-500 shadow-[0_0_6px_rgba(99,102,241,0.8)]"
         />
       ))}

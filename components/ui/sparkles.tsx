@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface SparklesProps {
   className?: string;
@@ -23,19 +23,6 @@ interface Particle {
   speed: number;
   vx: number;
   vy: number;
-}
-
-function generateParticles(count: number): Particle[] {
-  return Array.from({ length: count }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 2 + 0.5,
-    opacity: Math.random(),
-    speed: Math.random() * 0.5 + 0.1,
-    vx: (Math.random() - 0.5) * 0.1,
-    vy: (Math.random() - 0.5) * 0.1,
-  }));
 }
 
 export function SparklesCore({
@@ -74,7 +61,7 @@ export function SparklesCore({
       vy: (Math.random() - 0.5) * 0.3,
     }));
 
-    let opacityDir: number[] = particles.current.map(() => (Math.random() > 0.5 ? 1 : -1));
+    const opacityDir: number[] = particles.current.map(() => (Math.random() > 0.5 ? 1 : -1));
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);

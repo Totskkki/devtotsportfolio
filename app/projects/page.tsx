@@ -1,7 +1,6 @@
 import { CardHoverEffect } from "@/components/ui/card-hover-effect";
 import { LampContainer } from "@/components/ui/lamp";
 import { projects } from "@/lib/projectData";
-import Link from "next/link";
 
 export const metadata = {
   title: "Projects – DevJoven",
@@ -22,7 +21,7 @@ export default function ProjectsPage() {
   }));
 
   return (
-    <section className="min-h-screen bg-[#020817] pt-24 pb-24 px-6 md:px-12">
+    <section className="min-h-screen bg-background pt-24 pb-24 px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         {/* Uniform Lamp Heading */}
         <LampContainer className="mb-14">

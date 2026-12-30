@@ -23,7 +23,6 @@ export function MovingBorder({
   ry = "30%",
 }: MovingBorderProps) {
   const pathRef = useRef<SVGRectElement>(null);
-  const progressRef = useRef(0);
   const animRef = useRef<number>(0);
   const [transform, setTransform] = useState({ x: 0, y: 0 });
 
@@ -77,7 +76,7 @@ export function MovingBorder({
           style={{ left: transform.x, top: transform.y }}
         />
         {/* Static border */}
-        <div className="absolute inset-0 rounded-2xl border border-white/[0.08]" />
+        <div className="absolute inset-0 rounded-2xl border border-contrast/[0.08]" />
       </div>
       <div className={cn("relative h-full w-full rounded-[15px] bg-zinc-950/90 backdrop-blur-sm z-10 flex items-center justify-center", className)}>
         {children}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
+import { motion, AnimatePresence, useMotionValue, useSpring, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export const FollowerPointerCard = ({
@@ -60,8 +60,8 @@ export const FollowPointer = ({
   y,
   title,
 }: {
-  x: any;
-  y: any;
+  x: MotionValue<number>;
+  y: MotionValue<number>;
   title?: string | React.ReactNode;
 }) => {
   // Ultra-responsive, smooth GPU-accelerated spring physics
@@ -99,7 +99,7 @@ export const FollowPointer = ({
         animate={{ opacity: 1, scale: 1, x: 14, y: -8 }}
         exit={{ opacity: 0, scale: 0.85 }}
         transition={{ duration: 0.15 }}
-        className="whitespace-nowrap rounded-full bg-zinc-950/95 border border-cyan-500/50 px-3 py-1 text-xs font-semibold text-white shadow-[0_4px_24px_rgba(6,182,212,0.4)] backdrop-blur-md flex items-center gap-1.5"
+        className="whitespace-nowrap rounded-full bg-zinc-950/95 border border-cyan-500/50 px-3 py-1 text-xs font-semibold text-contrast shadow-[0_4px_24px_rgba(6,182,212,0.4)] backdrop-blur-md flex items-center gap-1.5"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
         {title || "View Project"}

@@ -4,6 +4,8 @@ import { FloatingNav } from "@/components/ui/floating-nav";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // Nav icons
 const HomeIcon = () => (
@@ -70,9 +72,12 @@ export default function Topbar() {
         <FloatingNav navItems={navItems} />
       </div>
 
+      {/* Mobile theme switch */}
+      <ThemeToggle className="sm:hidden absolute right-4 top-4 z-50 size-11 glass-strong" />
+
       {/* Mobile Bottom Tab Bar */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 px-3 pb-4">
-        <nav className="glass-strong rounded-2xl shadow-2xl shadow-black/50 grid grid-cols-6 items-center px-1.5 py-1.5">
+        <nav className="glass-strong rounded-2xl shadow-2xl shadow-black/50 light:shadow-indigo-950/15 grid grid-cols-6 items-center px-1.5 py-1.5">
           {navItems.slice(0, 5).map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -107,17 +112,28 @@ export default function Topbar() {
       </div>
 
       {/* Mobile Overlay Menu */}
+      <AnimatePresence>
       {mobileOpen && (
-        <div className="sm:hidden fixed inset-0 z-200 flex items-end">
-          <div
+        <div key="menu" className="sm:hidden fixed inset-0 z-200 flex items-end">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative w-full glass-strong rounded-t-3xl p-6 pb-10">
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ type: "spring", stiffness: 320, damping: 34 }}
+            className="relative w-full glass-strong rounded-t-3xl p-6 pb-10"
+          >
             <div className="flex items-center justify-between mb-6">
               <span className="text-lg font-bold text-zinc-100">Navigation</span>
               <button
                 onClick={() => setMobileOpen(false)}
+                aria-label="Close menu"
                 className="p-2 rounded-xl bg-zinc-800 text-zinc-400"
               >
                 <XIcon />
@@ -142,9 +158,10 @@ export default function Topbar() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
+      </AnimatePresence>
     </>
   );
 }

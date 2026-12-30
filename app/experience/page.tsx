@@ -1,5 +1,6 @@
 import { Timeline } from "@/components/ui/timeline";
 import { LampContainer } from "@/components/ui/lamp";
+import { Reveal } from "@/components/motion";
 import { experiences } from "@/lib/projectData";
 
 export const metadata = {
@@ -30,7 +31,7 @@ function ExperienceCard({ exp }: { exp: typeof experiences[0] }) {
   const dotCls = dotMap[exp.color] ?? "bg-zinc-500";
 
   return (
-    <div className="rounded-2xl border border-white/6 bg-zinc-900/40 p-6 hover:border-white/1 transition-colors">
+    <div className="rounded-2xl border border-contrast/6 bg-zinc-900/40 p-6 hover:border-contrast/12 transition-colors">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
           <h3 className="text-xl font-bold text-zinc-100">{exp.role}</h3>
@@ -77,7 +78,7 @@ export default function ExperiencePage() {
   }));
 
   return (
-    <section className="min-h-screen bg-[#020817] pt-24 pb-24 px-6 md:px-12">
+    <section className="min-h-screen bg-background pt-24 pb-24 px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         {/* Uniform Lamp Heading */}
         <LampContainer className="mb-14">
@@ -97,7 +98,7 @@ export default function ExperiencePage() {
         <Timeline data={timelineData} />
 
         {/* Education callout */}
-        <div className="mt-8 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-6">
+        <Reveal className="mt-8 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-6">
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center shrink-0 text-indigo-400">
               🎓
@@ -112,7 +113,7 @@ export default function ExperiencePage() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

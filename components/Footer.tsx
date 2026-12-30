@@ -120,7 +120,7 @@ export default function Footer() {
         <p className="text-xs text-zinc-600">
           © {year} Joven Rey Flores. All rights reserved.
         </p>
-        <p className="text-xs text-zinc-700">
+        <p className="text-xs text-zinc-600">
           Built with Next.js &amp; Tailwind CSS
         </p>
       </div>

@@ -25,30 +25,22 @@ export function Typewriter({
   const [displayed, setDisplayed] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const currentWord = words[wordIndex % words.length];
 
-    if (isPaused) {
-      const timeout = setTimeout(() => {
-        setIsPaused(false);
-        setIsDeleting(true);
-      }, delayBetween);
+    // Hold the finished word, then start deleting.
+    if (!isDeleting && displayed === currentWord) {
+      const timeout = setTimeout(() => setIsDeleting(true), delayBetween);
       return () => clearTimeout(timeout);
     }
 
-    if (!isDeleting && displayed === currentWord) {
-      setIsPaused(true);
-      return;
-    }
-
     if (isDeleting && displayed === "") {
-      setIsDeleting(false);
-      if (loop || wordIndex < words.length - 1) {
-        setWordIndex((i) => (i + 1) % words.length);
-      }
-      return;
+      const timeout = setTimeout(() => {
+        setIsDeleting(false);
+        if (loop || wordIndex < words.length - 1) setWordIndex((i) => (i + 1) % words.length);
+      }, typeSpeed);
+      return () => clearTimeout(timeout);
     }
 
     const speed = isDeleting ? deleteSpeed : typeSpeed;
@@ -61,7 +53,7 @@ export function Typewriter({
     }, speed);
 
     return () => clearTimeout(timeout);
-  }, [displayed, wordIndex, isDeleting, isPaused, words, loop, typeSpeed, deleteSpeed, delayBetween]);
+  }, [displayed, wordIndex, isDeleting, words, loop, typeSpeed, deleteSpeed, delayBetween]);
 
   return (
     <span className={cn("inline-flex items-center", className)}>
