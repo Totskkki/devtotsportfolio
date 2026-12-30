@@ -34,15 +34,14 @@ export const TextHoverEffect = ({ text }: { text: string }) => {
   return (
     <svg
       ref={svgRef}
-      viewBox="0 0 900 220"
+      viewBox="0 0 1040 150"
       width="100%"
-      height="100%"
       preserveAspectRatio="xMidYMid meet"
       xmlns="http://www.w3.org/2000/svg"
       className="select-none"
     >
       <defs>
-        <linearGradient id="hoverGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0">
+        <linearGradient id="hoverGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1040" y2="0">
           <stop offset="0%"   stopColor="#f59e0b" />
           <stop offset="25%"  stopColor="#ec4899" />
           <stop offset="55%"  stopColor="#818cf8" />
@@ -69,14 +68,14 @@ export const TextHoverEffect = ({ text }: { text: string }) => {
 
       {/* Base — barely-visible dark outline */}
       <text
-        x="450"
-        y="50%"
+        x="520"
+        y="80"
         textAnchor="middle"
         dominantBaseline="middle"
         fill="none"
         stroke="var(--wordmark)"
         strokeOpacity={hovered ? 0.55 : 1}
-        strokeWidth="0.6"
+        strokeWidth="1"
         fontSize="160"
         fontFamily="'Arial Black', 'Helvetica Neue', sans-serif"
         fontWeight="900"
@@ -88,13 +87,13 @@ export const TextHoverEffect = ({ text }: { text: string }) => {
 
       {/* Colour gradient revealed under cursor */}
       <text
-        x="450"
-        y="50%"
+        x="520"
+        y="80"
         textAnchor="middle"
         dominantBaseline="middle"
         fill="none"
         stroke="url(#hoverGrad)"
-        strokeWidth="0.6"
+        strokeWidth="1"
         fontSize="160"
         fontFamily="'Arial Black', 'Helvetica Neue', sans-serif"
         fontWeight="900"

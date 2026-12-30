@@ -5,11 +5,12 @@ export interface Project {
   longDescription: string;
   client: string;
   image: string;
+  /** "contain" for transparent device mockups, "cover" for plain screenshots. */
+  imageFit: "cover" | "contain";
   highlights: { title: string; text: string }[];
   tags: string[];
   liveUrl?: string;
   portalUrl?: string;
-  githubUrl?: string;
   status: "active" | "archived" | "in-progress";
   featured?: boolean;
 }
@@ -24,14 +25,6 @@ export interface Experience {
   description: string;
   bullets: string[];
   tech: string[];
-  color: "blue" | "purple" | "green" | "amber" | "rose" | "emerald";
-}
-
-export interface Tool {
-  name: string;
-  category: string;
-  icon: string;
-  description: string;
 }
 
 // ─── Projects ────────────────────────────────────────────────────────────────
@@ -42,7 +35,8 @@ export const projects: Project[] = [
     description: "A real-time mutual aid policy coverage, premium collections, and field workforce operations platform built for Life Care Supreme OPC across 15 regional branches.",
     longDescription: "A digital ecosystem and operations platform built for Life Care Supreme OPC, a mutual aid and financial protection organization serving over 10,000+ Filipino families across 15+ regional branches. It combines an official public-facing web portal with an enterprise operations and ledger system powered by PostgreSQL, Redis, and BullMQ worker queues for real-time cashier POS, official receipt (OR) encoding, policy lifecycle tracking, agent/collector expected remittances, and branch performance analytics.",
     client: "Life Care Supreme OPC",
-    image: "/images/lifecaresupreme-desktop.png",
+    image: "/images/portal.png",
+    imageFit: "cover",
     highlights: [
       { title: "Cashier point of sale", text: "Branch payments are encoded against official receipts in real time." },
       { title: "Policy lifecycle", text: "Each policy is tracked through its full lifecycle, including premium collection." },
@@ -52,7 +46,6 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Tailwind CSS"],
     liveUrl: "https://lifecaresupreme.com/",
     portalUrl: "https://portal.lifecaresupreme.com/",
-    githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: true,
   },
@@ -63,6 +56,7 @@ export const projects: Project[] = [
     longDescription: "A comprehensive web and mobile payroll solution built for J-Venus Tuna Products Trading. Streamlines employee records, daily attendance tracking, overtime calculation, benefits administration, and monthly salary disbursements with real-time analytics and mobile employee login.",
     client: "J-Venus Tuna Products Trading",
     image: "/images/45999.png",
+    imageFit: "contain",
     highlights: [
       { title: "Biometric attendance", text: "Daily attendance is tracked with biometrics." },
       { title: "Overtime and benefits", text: "Overtime calculation and benefits administration are built in." },
@@ -70,7 +64,6 @@ export const projects: Project[] = [
       { title: "Mobile access", text: "Employees sign in from their phones." },
     ],
     tags: ["PHP", "MySQL", "Bootstrap", "REST API", "Mobile App"],
-    githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: true,
   },
@@ -81,6 +74,7 @@ export const projects: Project[] = [
     longDescription: "A full-featured management dashboard developed for Radyo Astig Koronadal. Handles over 5,000 active member records, deceased member benefits, contribution collection tracking, coordinator disbursements, and monthly analytics reports.",
     client: "Radyo Astig Koronadal",
     image: "/images/dashboard.png",
+    imageFit: "cover",
     highlights: [
       { title: "Member records", text: "Over 5,000 active member records in one place." },
       { title: "Contribution tracking", text: "Contribution collections are recorded and tracked." },
@@ -88,7 +82,6 @@ export const projects: Project[] = [
       { title: "Monthly reports", text: "Analytics reports summarize each month." },
     ],
     tags: ["Laravel", "Livewire", "MySQL", "Tailwind CSS", "Filament"],
-    githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: true,
   },
@@ -100,6 +93,7 @@ export const projects: Project[] = [
     longDescription: "A civic technology platform for Lutayan municipality, enabling residents to access government services online, view official announcements, submit requests, and access community resources — improving transparency and accessibility.",
     client: "Municipality of Lutayan",
     image: "/images/lutayan.png",
+    imageFit: "cover",
     highlights: [
       { title: "Online services", text: "Residents access government services online." },
       { title: "Announcements", text: "Official announcements are published on the portal." },
@@ -107,7 +101,6 @@ export const projects: Project[] = [
       { title: "Community resources", text: "Local resources are gathered in one place." },
     ],
     tags: ["PHP", "MySQL", "Bootstrap", "REST API", "Java"],
-    githubUrl: "https://github.com/Totskkki",
     status: "active",
     featured: false,
   },
@@ -131,7 +124,6 @@ export const experiences: Experience[] = [
       "Reduced app load time by 40% through code splitting and lazy loading",
     ],
     tech: ["React Native", "Laravel", "PostgreSQL", "AWS", "CI/CD"],
-    color: "blue",
   },
   {
     id: "exp2",
@@ -149,7 +141,6 @@ export const experiences: Experience[] = [
       "Deployed and maintained on cloud infrastructure",
     ],
     tech: ["PHP", "MySQL", "Bootstrap", "REST API", "Java"],
-    color: "purple",
   },
   {
     id: "exp3",
@@ -166,59 +157,38 @@ export const experiences: Experience[] = [
       "Collaborated with designers via Figma for pixel-perfect implementation",
     ],
     tech: ["React Native", "Expo", "Firebase", "Redux", "TypeScript", "Figma"],
-    color: "green",
   },
 ];
 
 // ─── Tools ────────────────────────────────────────────────────────────────────
-export const toolCategories = [
+export const toolGroups = [
   {
-    category: "Languages",
-    color: "blue",
-    tools: ["TypeScript", "JavaScript", "Python", "PHP", "SQL"],
+    title: "Editors",
+    tools: [
+      { name: "VS Code", use: "Code editor" },
+      { name: "Cursor", use: "AI code editor" },
+      { name: "Windsurf", use: "AI code editor" },
+      { name: "Antigravity", use: "AI code editor" },
+      { name: "PyCharm", use: "Python IDE" },
+      { name: "Android Studio", use: "Android IDE" },
+    ],
   },
   {
-    category: "Frontend",
-    color: "purple",
-    tools: ["React", "Next.js", "React Native", "Tailwind CSS", "Framer Motion"],
+    title: "AI",
+    tools: [
+      { name: "Claude AI", use: "Assistant" },
+      { name: "ChatGPT", use: "Assistant" },
+      { name: "Gemini", use: "Assistant" },
+      { name: "Perplexity", use: "Research" },
+      { name: "Hugging Face", use: "Model platform" },
+    ],
   },
   {
-    category: "Backend",
-    color: "green",
-    tools: ["Node.js", "Express", "Prisma", "REST API", "GraphQL"],
+    title: "Design & workflow",
+    tools: [
+      { name: "Figma", use: "Interface design" },
+      { name: "Notion", use: "Notes and planning" },
+      { name: "Postman", use: "API testing" },
+    ],
   },
-  {
-    category: "Databases",
-    color: "amber",
-    tools: ["MongoDB", "PostgreSQL", "Firebase", "Redis", "MySQL"],
-  },
-  {
-    category: "DevOps & Tools",
-    color: "rose",
-    tools: ["Git", "GitHub Actions", "Docker", "Vercel", "VS Code", "Figma"],
-  },
-];
-
-export const allTools: Tool[] = [
-  { name: "TypeScript", category: "Language", icon: "🔷", description: "Typed superset of JavaScript" },
-  { name: "React", category: "Frontend", icon: "⚛️", description: "UI component library" },
-  { name: "Next.js", category: "Frontend", icon: "▲", description: "React fullstack framework" },
-  { name: "React Native", category: "Mobile", icon: "📱", description: "Cross-platform mobile apps" },
-  { name: "Node.js", category: "Backend", icon: "🟢", description: "Server-side JavaScript" },
-  { name: "Express", category: "Backend", icon: "🚂", description: "Minimal web framework" },
-  { name: "MongoDB", category: "Database", icon: "🍃", description: "NoSQL document database" },
-  { name: "PostgreSQL", category: "Database", icon: "🐘", description: "Advanced relational database" },
-  { name: "Firebase", category: "Backend", icon: "🔥", description: "Google app development platform" },
-  { name: "Prisma", category: "ORM", icon: "◈", description: "Next-gen Node.js ORM" },
-  { name: "Tailwind CSS", category: "Styling", icon: "🎨", description: "Utility-first CSS framework" },
-  { name: "Framer Motion", category: "Animation", icon: "🎬", description: "React animation library" },
-  { name: "Docker", category: "DevOps", icon: "🐳", description: "Container platform" },
-  { name: "Git", category: "Version Control", icon: "🌿", description: "Distributed version control" },
-  { name: "Vercel", category: "Hosting", icon: "▲", description: "Frontend cloud platform" },
-  { name: "Figma", category: "Design", icon: "🎭", description: "Collaborative design tool" },
-  { name: "VS Code", category: "Editor", icon: "💙", description: "Code editor" },
-  { name: "GitHub Actions", category: "CI/CD", icon: "🔄", description: "Automation & CI/CD" },
-  { name: "GraphQL", category: "API", icon: "🌐", description: "Query language for APIs" },
-  { name: "Antigravity", category: "API", icon: "🌐", description: "Code editor" },
-
 ];

@@ -5,118 +5,94 @@ import { useEffect, useRef } from "react";
 
 interface SparklesProps {
   className?: string;
-  background?: string;
   minSize?: number;
   maxSize?: number;
-  speed?: number;
   particleColor?: string;
   particleCount?: number;
-  children?: React.ReactNode;
 }
 
-interface Particle {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-  opacity: number;
-  speed: number;
-  vx: number;
-  vy: number;
-}
-
+/** Drifting, twinkling dots. Positions are stored as 0–1 so they survive a resize. */
 export function SparklesCore({
   className,
-  background = "transparent",
   minSize = 0.4,
-  maxSize = 1,
-  particleColor = "#6366f1",
+  maxSize = 1.4,
+  particleColor = "#818cf8",
   particleCount = 80,
 }: SparklesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-  const particles = useRef<Particle[]>([]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
 
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let width = 0;
+    let height = 0;
 
-    particles.current = Array.from({ length: particleCount }, () => ({
-      id: Math.random(),
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
+    const particles = Array.from({ length: particleCount }, () => ({
+      x: Math.random(),
+      y: Math.random(),
       size: Math.random() * (maxSize - minSize) + minSize,
       opacity: Math.random(),
-      speed: Math.random() * 0.5 + 0.1,
+      fade: Math.random() > 0.5 ? 0.005 : -0.005,
       vx: (Math.random() - 0.5) * 0.3,
       vy: (Math.random() - 0.5) * 0.3,
     }));
 
-    const opacityDir: number[] = particles.current.map(() => (Math.random() > 0.5 ? 1 : -1));
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.current.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.opacity += 0.005 * opacityDir[i];
-        if (p.opacity >= 1) { p.opacity = 1; opacityDir[i] = -1; }
-        if (p.opacity <= 0) { p.opacity = 0; opacityDir[i] = 1; }
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = particleColor;
+    const paint = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = particleColor;
+      for (const p of particles) {
         ctx.globalAlpha = p.opacity;
+        ctx.beginPath();
+        ctx.arc(p.x * width, p.y * height, p.size, 0, Math.PI * 2);
         ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-
-      animRef.current = requestAnimationFrame(draw);
+      }
     };
 
-    draw();
+    const tick = () => {
+      for (const p of particles) {
+        p.x = (p.x + p.vx / width + 1) % 1;
+        p.y = (p.y + p.vy / height + 1) % 1;
+        p.opacity += p.fade;
+        if (p.opacity >= 1 || p.opacity <= 0) {
+          p.opacity = Math.min(1, Math.max(0, p.opacity));
+          p.fade = -p.fade;
+        }
+      }
+      paint();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const resize = () => {
+      const ratio = Math.min(devicePixelRatio, 2);
+      width = canvas.offsetWidth || 1;
+      height = canvas.offsetHeight || 1;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      paint();
+    };
+
+    // Still dots when the visitor asks for less motion.
+    const start = () => {
+      cancelAnimationFrame(frame);
+      if (!reduceMotion.matches) frame = requestAnimationFrame(tick);
+    };
+
+    resize();
+    start();
+    window.addEventListener("resize", resize);
+    reduceMotion.addEventListener("change", start);
 
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
-      cancelAnimationFrame(animRef.current);
+      reduceMotion.removeEventListener("change", start);
     };
   }, [particleColor, particleCount, minSize, maxSize]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className={cn("h-full w-full", className)}
-      style={{ background }}
-    />
-  );
-}
-
-export function Sparkles({ children, className }: { children?: React.ReactNode; className?: string }) {
-  return (
-    <div className={cn("relative", className)}>
-      <div className="absolute inset-0 overflow-hidden">
-        <SparklesCore
-          particleColor="#818cf8"
-          particleCount={60}
-          minSize={0.4}
-          maxSize={1.2}
-        />
-      </div>
-      {children && <div className="relative z-10">{children}</div>}
-    </div>
-  );
+  return <canvas ref={canvasRef} aria-hidden className={cn("size-full", className)} />;
 }

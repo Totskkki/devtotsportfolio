@@ -31,7 +31,7 @@ export function BackgroundBoxes({
     >
       {/* Grid */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 [mask-image:radial-gradient(ellipse_at_center,#000_40%,transparent_80%)]"
         style={{
           transform: "skewY(-12deg) skewX(-12deg) scale(1.2)",
           transformOrigin: "top left",
@@ -53,11 +53,8 @@ export function BackgroundBoxes({
         </div>
       </div>
 
-      {/* Gradient mask */}
-      <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_80%)]" />
-
       {/* Content */}
-      <div className={cn("relative z-10", className)}>{children}</div>
+      <div className={cn("relative z-10 w-full", className)}>{children}</div>
     </div>
   );
 }
@@ -67,7 +64,7 @@ function BoxCell({ color }: { color: string }) {
 
   return (
     <div
-      className="border border-contrast/[0.04] transition-all duration-300 cursor-pointer"
+      className="border border-(--grid) transition-all duration-300"
       style={{
         backgroundColor: hovered ? color + "22" : "transparent",
         boxShadow: hovered ? `0 0 20px 2px ${color}44` : "none",

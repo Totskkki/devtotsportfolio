@@ -73,11 +73,11 @@ export default function Topbar() {
       </div>
 
       {/* Mobile theme switch */}
-      <ThemeToggle className="sm:hidden absolute right-4 top-4 z-50 size-11 glass-strong" />
+      <ThemeToggle className="sm:hidden absolute right-4 top-4 z-50 size-11 border border-line bg-surface" />
 
       {/* Mobile Bottom Tab Bar */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 px-3 pb-4">
-        <nav className="glass-strong rounded-2xl shadow-2xl shadow-black/50 light:shadow-indigo-950/15 grid grid-cols-6 items-center px-1.5 py-1.5">
+        <nav className="rounded-2xl border border-line bg-surface/90 shadow-float backdrop-blur-xl grid grid-cols-6 items-center px-1.5 py-1.5">
           {navItems.slice(0, 5).map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -85,12 +85,12 @@ export default function Topbar() {
                 key={item.href}
                 href={item.href}
                 className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl transition-all duration-200 ${isActive
-                  ? "text-zinc-200 bg-zinc-700/60"
-                  : "text-zinc-500 hover:text-zinc-300"
+                  ? "text-ink bg-raised"
+                  : "text-muted hover:text-ink"
                   }`}
               >
                 <span className="w-5 h-5 flex items-center justify-center">{item.icon}</span>
-                <span className="text-[9px] font-medium leading-none">{item.label}</span>
+                <span className="text-[10px] font-medium leading-none">{item.label}</span>
               </Link>
             );
           })}
@@ -99,14 +99,14 @@ export default function Topbar() {
             type="button"
             onClick={() => setMobileOpen(true)}
             className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl transition-all duration-200 ${mobileOpen || pathname === "/contact"
-              ? "text-zinc-200 bg-zinc-700/60"
-              : "text-zinc-500 hover:text-zinc-300"
+              ? "text-ink bg-raised"
+              : "text-muted hover:text-ink"
               }`}
           >
             <span className="w-5 h-5 flex items-center justify-center">
               <MenuIcon />
             </span>
-            <span className="text-[9px] font-medium leading-none">More</span>
+            <span className="text-[10px] font-medium leading-none">More</span>
           </button>
         </nav>
       </div>
@@ -127,14 +127,14 @@ export default function Topbar() {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="relative w-full glass-strong rounded-t-3xl p-6 pb-10"
+            className="relative w-full rounded-t-3xl border-t border-line bg-surface p-6 pb-10"
           >
             <div className="flex items-center justify-between mb-6">
-              <span className="text-lg font-bold text-zinc-100">Navigation</span>
+              <span className="text-lg font-bold font-mono">Menu</span>
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="p-2 rounded-xl bg-zinc-800 text-zinc-400"
+                className="p-2 rounded-xl bg-raised text-muted"
               >
                 <XIcon />
               </button>
@@ -148,8 +148,8 @@ export default function Topbar() {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-3 p-3 rounded-xl transition-all ${isActive
-                      ? "bg-zinc-700 text-zinc-100"
-                      : "bg-zinc-800/60 text-zinc-300 hover:bg-zinc-700/60"
+                      ? "bg-[#4f46e5] text-white"
+                      : "bg-raised text-ink"
                       }`}
                   >
                     <span>{item.icon}</span>

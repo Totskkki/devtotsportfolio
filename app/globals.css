@@ -3,271 +3,200 @@
 /* Theme is set as data-theme on <html>; the inline script in app/layout.tsx restores a saved choice. */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-@theme inline {
-  --color-background: var(--background);
-  /* White on dark, near-black on light: for text, hairlines and tints that must flip. */
-  --color-contrast: var(--contrast);
-}
-
-/* ─── Design System ─────────────────────────────────────────────────────── */
+/* ─── Tokens ────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
-  --contrast: #ffffff;
-  --wordmark: rgba(255, 255, 255, 0.09);
-  --grid: #1e293b;
-  --badge: #a5b4fc;
-  --scroll-thumb: #1e293b;
-  --scroll-thumb-hover: #334155;
-  --glass: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.07);
-  --glass-strong: rgba(15, 23, 42, 0.8);
-  --glass-strong-border: rgba(255, 255, 255, 0.1);
-  --card-shadow: rgba(0, 0, 0, 0.04) 0px 333px 133px 0px, rgba(0, 0, 0, 0.26) 0px 83px 83px 0px, rgba(0, 0, 0, 0.29) 0px 21px 46px 0px;
-  --background: #020817;
-  --foreground: #f8fafc;
-  --card: #0f172a;
-  --card-foreground: #f8fafc;
-  --primary: #6366f1;
-  --primary-glow: rgba(99, 102, 241, 0.4);
-  --secondary: #a855f7;
-  --accent: #06b6d4;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --border: rgba(255, 255, 255, 0.06);
-  --radius: 0.75rem;
+  --background: #050b1c;
+  --surface: #0a1229;
+  --raised: #131d3a;
+  --line: rgba(148, 163, 214, 0.16);
+  --field: #56648c;
+  --ink: #f1f4fd;
+  --muted: #a0abc8;
+  --accent: #a5b0ff;
+  --grid: rgba(129, 140, 248, 0.07);
+  --glow: rgba(99, 102, 241, 0.28);
+  --wordmark: rgba(165, 176, 255, 0.16);
+  --g1: #818cf8;
+  --g2: #c084fc;
+  --g3: #22d3ee;
+  --float-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
 }
 
-/* Light theme: the zinc scale is flipped so existing zinc-* classes work in both
-   themes, and the light accent tints are darkened to stay readable. */
 [data-theme="light"] {
   color-scheme: light;
-  --background: #f5f7ff;
-  --foreground: #0d1326;
-  --card: #ffffff;
-  --card-foreground: #0d1326;
-  --primary-glow: rgba(99, 102, 241, 0.25);
-  --muted: #e6e9f5;
-  --muted-foreground: #4c556e;
-  --border: rgba(13, 19, 38, 0.1);
-  --contrast: #0d1326;
-  --wordmark: rgba(13, 19, 38, 0.16);
-  --grid: #a9b4d6;
-  --badge: #4338ca;
-  --scroll-thumb: #c3cae0;
-  --scroll-thumb-hover: #9aa4c4;
-  --glass: rgba(255, 255, 255, 0.75);
-  --glass-border: rgba(13, 19, 38, 0.1);
-  --glass-strong: rgba(255, 255, 255, 0.88);
-  --glass-strong-border: rgba(13, 19, 38, 0.1);
-  --card-shadow: rgba(49, 46, 129, 0.08) 0px 12px 28px 0px;
+  --background: #f6f8ff;
+  --surface: #ffffff;
+  --raised: #e9edfb;
+  --line: rgba(30, 41, 94, 0.13);
+  --field: #8590b3;
+  --ink: #0c1330;
+  --muted: #4d587a;
+  --accent: #4338ca;
+  --grid: rgba(67, 56, 202, 0.07);
+  --glow: rgba(129, 140, 248, 0.3);
+  --wordmark: rgba(67, 56, 202, 0.2);
+  --g1: #4f46e5;
+  --g2: #9333ea;
+  --g3: #0284c7;
+  --float-shadow: 0 16px 40px -16px rgba(49, 46, 129, 0.25);
+}
 
-  --color-zinc-950: #ffffff;
-  --color-zinc-900: #ffffff;
-  --color-zinc-800: #e4e8f5;
-  --color-zinc-700: #d3d9ec;
-  --color-zinc-600: #69728c;
-  --color-zinc-500: #596280;
-  --color-zinc-400: #4a536c;
-  --color-zinc-300: #353d55;
-  --color-zinc-200: #20273c;
-  --color-zinc-100: #0d1326;
-
-  --color-indigo-300: #4338ca;
-  --color-indigo-400: #4f46e5;
-  --color-purple-400: #9333ea;
-  --color-blue-400: #2563eb;
-  --color-cyan-400: #0e7490;
-  --color-sky-400: #0284c7;
-  --color-teal-400: #0f766e;
-  --color-green-400: #15803d;
-  --color-emerald-400: #047857;
-  --color-amber-500: #b45309;
-
-  /* Used only as faint chip backgrounds */
-  --color-blue-900: #60a5fa;
-  --color-purple-900: #c084fc;
-  --color-green-900: #4ade80;
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --shadow-float: var(--float-shadow);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer base {
+  html {
+    background: var(--background);
+    scrollbar-color: var(--raised) var(--background);
+  }
+
+  body {
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Large titles use Geist Sans (monospace gaps look loose at that size); section headings stay monospace. */
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  h2,
+  h3 {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #4f46e5;
+    color: #ffffff;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* ─── Shared pieces ─────────────────────────────────────────────────────── */
+@utility shell {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Inter, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+@utility gradient-text {
+  background: linear-gradient(100deg, var(--g1), var(--g2) 55%, var(--g3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* ─── Custom Scrollbar ──────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 4px;
+/* Faint grid that fades out towards the edges. */
+@utility grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 20%, transparent 100%);
 }
-::-webkit-scrollbar-track {
-  background: var(--background);
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    scale 0.2s;
+
+  &:active {
+    scale: 0.97;
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: var(--scroll-thumb);
-  border-radius: 2px;
+
+@utility btn-primary {
+  background: #4f46e5;
+  color: #ffffff;
+
+  &:hover {
+    background: #6059ee;
+  }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scroll-thumb-hover);
+
+@utility btn-quiet {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--field);
+    background: var(--raised);
+  }
 }
 
 /* ─── Keyframes ─────────────────────────────────────────────────────────── */
-@keyframes shimmer {
-  from { background-position: 0 0; }
-  to   { background-position: -200% 0; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px var(--primary-glow); }
-  50%       { box-shadow: 0 0 40px var(--primary-glow), 0 0 80px var(--primary-glow); }
-}
-
-@keyframes aurora {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@keyframes fade-in-up {
+@keyframes spotlight {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate(-72%, -62%) scale(0.5);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, -40%) scale(1);
   }
 }
 
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.animate-blink {
+  animation: blink 1s step-end infinite;
 }
 
-/* ─── Utility classes ───────────────────────────────────────────────────── */
-@keyframes spotlight {
-  0%   { opacity: 0; transform: translate(-72%, -62%) scale(0.5); }
-  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
-}
 .animate-spotlight {
-  animation: spotlight 2s ease 0.75s 1 forwards;
-}
-
-.animate-shimmer  { animation: shimmer 2s linear infinite; }
-.animate-float    { animation: float 6s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
-.animate-aurora   { animation: aurora 8s ease infinite; background-size: 400%; }
-.animate-blink    { animation: blink 1s step-end infinite; }
-.animate-spin-slow { animation: spin-slow 8s linear infinite; }
-.animate-fade-in-up { animation: fade-in-up 0.6s ease-out both; }
-.animate-ticker   { animation: ticker 20s linear infinite; }
-
-/* ─── Glass morphism ────────────────────────────────────────────────────── */
-.glass {
-  background: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-}
-
-.glass-strong {
-  background: var(--glass-strong);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-strong-border);
-}
-
-/* ─── Text gradients ────────────────────────────────────────────────────── */
-.gradient-text {
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-warm {
-  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #ec4899 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Glow effects ──────────────────────────────────────────────────────── */
-.glow-primary {
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.3), 0 0 60px rgba(99, 102, 241, 0.1);
-}
-.glow-purple {
-  box-shadow: 0 0 30px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1);
-}
-
-/* ─── Noise texture ─────────────────────────────────────────────────────── */
-.noise::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  z-index: 9999;
-}
-
-/* ─── Layout helpers ────────────────────────────────────────────────────── */
-.page-container {
-  min-height: 100vh;
-  padding-top: 80px;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .page-container {
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-}
-
-/* ─── Section headings ──────────────────────────────────────────────────── */
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 1rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  background: rgba(99, 102, 241, 0.08);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--badge);
+  animation: spotlight 2s ease 0.3s 1 forwards;
 }
 
 /* ─── Theme change: circular reveal, driven from ThemeToggle ────────────── */
@@ -278,9 +207,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

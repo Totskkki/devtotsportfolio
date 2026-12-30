@@ -96,23 +96,12 @@ export const BackgroundBeamsWithCollision = ({
     <div
       ref={parentRef}
       className={cn(
-        "relative flex min-h-[420px] md:min-h-[480px] w-full items-center justify-center overflow-hidden bg-background z-0",
+        "relative flex w-full items-center justify-center overflow-hidden z-0",
         className
       )}
     >
-      {/* Background ambient radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-64 rounded-full bg-indigo-600/15 blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[24rem] h-48 rounded-full bg-purple-600/15 blur-[100px] pointer-events-none" />
-
-      {/* Grid line pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.15] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
+      <div aria-hidden className="grid-backdrop absolute inset-0" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,var(--glow),transparent)]" />
 
       {beams.map((beam, idx) => (
         <CollisionMechanism

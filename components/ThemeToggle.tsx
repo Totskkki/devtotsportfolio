@@ -67,7 +67,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className={cn("grid size-9 shrink-0 place-items-center overflow-hidden rounded-full text-zinc-400 transition-colors hover:bg-contrast/5 hover:text-zinc-100", className)}
+      className={cn("grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl text-muted transition-colors hover:bg-raised hover:text-ink", className)}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.svg

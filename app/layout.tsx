@@ -1,8 +1,9 @@
 import Footer from "@/components/Footer";
 import Topbar from "@/components/Topbar";
+import { SparklesCore } from "@/components/ui/sparkles";
 import { MotionProvider } from "@/components/motion";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,12 +14,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -40,15 +35,16 @@ const themeScript = `try{if(localStorage.getItem("theme")==="light")document.doc
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
         suppressHydrationWarning
-        className={`${geistSans.className} ${geistMono.className} font-sans bg-background text-zinc-100 antialiased`}
+        className="font-sans antialiased"
       >
         <MotionProvider>
+          <SparklesCore className="pointer-events-none fixed inset-0 -z-10" />
           <Topbar />
 
           <main className="min-h-screen">

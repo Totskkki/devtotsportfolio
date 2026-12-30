@@ -89,7 +89,7 @@ export const CometCard = ({
           rotateY,
           translateX,
           translateY,
-          boxShadow: "var(--card-shadow)",
+          boxShadow: "var(--float-shadow)",
         }}
         initial={{ scale: 1, z: 0 }}
         whileHover={{

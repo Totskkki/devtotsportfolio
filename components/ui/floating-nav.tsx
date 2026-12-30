@@ -1,77 +1,66 @@
 "use client";
 
+import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import ThemeToggle from "@/components/ThemeToggle";
-
-interface NavItem {
-  label: string;
-  href: string;
-  icon: React.ReactNode;
-}
+import { useState } from "react";
 
 interface FloatingNavProps {
-  navItems: NavItem[];
+  navItems: { label: string; href: string }[];
   className?: string;
 }
 
 export function FloatingNav({ navItems, className }: FloatingNavProps) {
   const pathname = usePathname();
+  const { scrollY } = useScroll();
   const [visible, setVisible] = useState(true);
-  const [lastY, setLastY] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY < 60) {
-        setVisible(true);
-      } else {
-        setVisible(currentY < lastY);
-      }
-      setLastY(currentY);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastY]);
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const delta = y - (scrollY.getPrevious() ?? 0);
+    if (y < 60 || delta < -4) setVisible(true);
+    else if (delta > 4) setVisible(false);
+  });
 
   return (
     <div
       className={cn(
-        "fixed top-4 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300",
-        visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-12 pointer-events-none",
-        className
+        "fixed left-1/2 top-4 z-[100] -translate-x-1/2 transition-all duration-300 focus-within:translate-y-0 focus-within:opacity-100",
+        !visible && "-translate-y-20 opacity-0",
+        className,
       )}
     >
-      <motion.nav layoutRoot className="flex items-center gap-1 px-3 py-2 rounded-full glass-strong shadow-2xl shadow-black/40 light:shadow-indigo-950/10">
+      <motion.nav
+        layoutRoot
+        aria-label="Main"
+        className="flex items-center gap-0.5 rounded-2xl border border-line bg-surface/85 p-1.5 shadow-float backdrop-blur-xl"
+      >
         {navItems.map((item) => {
-          const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
+          const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
-                isActive
-                  ? "text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-100 hover:bg-contrast/5"
+                "relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors",
+                active ? "text-ink" : "text-muted hover:text-ink",
               )}
             >
-              {isActive && (
+              {active && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute inset-0 rounded-full bg-zinc-700/80 shadow-sm"
+                  className="absolute inset-0 rounded-xl bg-raised"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
-              <span className="relative w-4 h-4">{item.icon}</span>
-              <span className="relative hidden sm:inline">{item.label}</span>
+              <span className="relative">{item.label}</span>
             </Link>
           );
         })}
-      <ThemeToggle />
+        <span aria-hidden className="mx-1.5 h-5 w-px bg-line" />
+        <ThemeToggle />
       </motion.nav>
     </div>
   );

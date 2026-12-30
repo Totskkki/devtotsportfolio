@@ -60,7 +60,7 @@ export function Typewriter({
       <span>{displayed}</span>
       <span
         className={cn(
-          "ml-0.5 inline-block h-[1em] w-[3px] rounded-full bg-indigo-400 animate-blink",
+          "ml-0.5 inline-block h-[1em] w-[3px] rounded-full bg-accent animate-blink",
           cursorClassName
         )}
       />
