@@ -16,18 +16,53 @@ const methods = [
   { label: "GitHub", value: "Totskkki", href: site.github, icon: <BrandIcon name="GitHub" /> },
 ];
 
-export default function ContactContent() {
-  const [opened, setOpened] = useState(false);
+type Status = "idle" | "sending" | "sent" | "drafted" | "failed";
 
-  // There is no mail backend, so hand the message to the visitor's own email app.
-  // To send directly, replace the mailto with a request to a form service.
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+async function sendMessage(data: FormData) {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      ...Object.fromEntries(data),
+      access_key: site.web3formsKey,
+      from_name: "DevJoven portfolio",
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  const result: { success?: boolean } = await response.json();
+  if (!response.ok || !result.success) throw new Error("Message was not accepted");
+}
+
+function openDraft(data: FormData) {
+  const subject = encodeURIComponent(String(data.get("subject")));
+  const body = encodeURIComponent(`${data.get("message")}\r\n\r\n${data.get("name")}\r\n${data.get("email")}`);
+  window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+}
+
+export default function ContactContent() {
+  const [status, setStatus] = useState<Status>("idle");
+  const direct = site.web3formsKey !== "";
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(String(data.get("subject")));
-    const body = encodeURIComponent(`${data.get("message")}\r\n\r\n${data.get("name")}`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setOpened(true);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    if (!direct) {
+      openDraft(data);
+      setStatus("drafted");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      await sendMessage(data);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("failed"); // The fields keep their text so nothing has to be retyped.
+    }
   }
 
   return (
@@ -70,31 +105,54 @@ export default function ContactContent() {
                 <input name="name" type="text" required autoComplete="name" className={field} />
               </label>
               <label className="block text-sm font-medium">
-                Subject
-                <input name="subject" type="text" required className={field} />
+                Email
+                <input name="email" type="email" required autoComplete="email" className={field} />
               </label>
             </div>
+            <label className="block text-sm font-medium">
+              Subject
+              <input name="subject" type="text" required className={field} />
+            </label>
             <label className="block text-sm font-medium">
               Message
               <textarea name="message" rows={6} required className={`${field} resize-y`} />
             </label>
+            {/* Honeypot: people never see it, bots tick it and Web3Forms drops the message. */}
+            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
+
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <button type="submit" className="btn btn-primary group">
-                Open in email app
+              <button
+                type="submit"
+                aria-disabled={status === "sending"}
+                className="btn btn-primary group aria-disabled:cursor-wait aria-disabled:opacity-70"
+              >
+                {!direct ? "Open in email app" : status === "sending" ? "Sending…" : "Send message"}
                 <Icon name="arrowRight" className="transition-transform group-hover:translate-x-0.5" />
               </button>
-              <p className="text-sm text-muted">Opens as a draft for you to send.</p>
+              {!direct && <p className="text-sm text-muted">Opens as a draft for you to send.</p>}
             </div>
+
             <div role="status">
-              <AnimatePresence>
-                {opened && (
+              <AnimatePresence mode="wait">
+                {status !== "idle" && status !== "sending" && (
                   <motion.p
+                    key={status}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
                     className="rounded-xl bg-raised p-4 text-[0.9375rem]"
                   >
-                    Press send in your email app to finish. If nothing opened, write to{" "}
-                    <span className="break-words font-medium">{site.email}</span>.
+                    {status === "sent" && "Message sent. Thanks for reaching out, I'll reply to your email."}
+                    {status === "drafted" && "Press send in your email app to finish. If nothing opened, write to "}
+                    {status === "failed" && "Your message wasn't sent. Try again, or write to "}
+                    {status !== "sent" && (
+                      <>
+                        <a href={`mailto:${site.email}`} className="break-words font-medium underline underline-offset-4">
+                          {site.email}
+                        </a>
+                        .
+                      </>
+                    )}
                   </motion.p>
                 )}
               </AnimatePresence>
